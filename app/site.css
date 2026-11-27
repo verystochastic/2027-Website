@@ -1,0 +1,392 @@
+/* ==========================================================================
+   Colour, page layout and site furniture.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  /* Warm paper and near-black ink rather than #fff/#000: less glare, same
+     contrast to the eye (≈ 15:1). */
+  --paper: #fbfaf6;
+  --ink: #1d1c19;
+  --muted: #5e5a52;     /* 6.6:1 on paper — still passes WCAG AA for small text */
+  --rule: #d6d1c6;
+  --tint: #f1efe8;
+  --accent: #2f5b4c;    /* spruce: the one colour, from the photographs' world */
+  --link-rule: color-mix(in oklab, var(--accent) 55%, transparent);
+
+  --gutter: 1.25rem;
+  /* How far wide figures reach beyond the text column on each side. */
+  --wide-extra: 7rem;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --paper: #151513;
+  --ink: #e4e0d7;
+  --muted: #a29d92;
+  --rule: #3a3833;
+  --tint: #1f1e1b;
+  --accent: #8dbba5;
+}
+/* Light type on a dark ground looks heavier; thin the strokes slightly. */
+:root.dark body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   The page grid. Text sits in a single column of one measure; figures may
+   step out to `wide`, photographs to `full`. The column is centred — the
+   white space around it is the design.
+   -------------------------------------------------------------------------- */
+
+.grid {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--gutter), 1fr)
+    [wide-start] minmax(0, var(--wide-extra))
+    [text-start] min(var(--measure), 100% - 2 * var(--gutter))
+    [text-end] minmax(0, var(--wide-extra))
+    [wide-end] minmax(var(--gutter), 1fr)
+    [full-end];
+}
+.grid > * {
+  grid-column: text;
+}
+.grid > .wide,
+.grid > .figure,
+.prose.grid > pre {
+  grid-column: wide;
+}
+.grid > .full,
+.grid > .grid {
+  grid-column: full;
+}
+.grid > .full figcaption {
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Header & footer. Set in the text face, in letterspaced small caps —
+   furniture should be quieter than the text (Bringhurst 4.1).
+   -------------------------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -10rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+.site-header {
+  padding-block: calc(var(--line) * 2) calc(var(--line) * 3);
+  font-family: var(--font-ui);
+}
+.site-header .bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.wordmark {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  text-decoration: none;
+}
+.site-nav ul {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav a,
+.theme-toggle {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: var(--muted);
+}
+.site-nav a:hover,
+.site-nav a[aria-current="page"],
+.theme-toggle:hover {
+  color: var(--ink);
+}
+.theme-toggle {
+  font: inherit;
+  font-variant-caps: all-small-caps;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.theme-toggle .to-light {
+  display: none;
+}
+:root.dark .theme-toggle .to-light {
+  display: inline;
+}
+:root.dark .theme-toggle .to-dark {
+  display: none;
+}
+
+.site-footer {
+  padding-block: calc(var(--line) * 4) calc(var(--line) * 2);
+  font-family: var(--font-ui);
+  font-size: var(--size-11);
+  color: var(--muted);
+}
+.site-footer .bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+}
+.site-footer p,
+.site-footer ul {
+  margin: 0;
+}
+.site-footer a {
+  text-decoration: none;
+}
+.site-footer a:hover {
+  color: var(--ink);
+}
+
+/* An inline list separated by middle dots — links, tags, metadata. */
+.inline-list {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.inline-list > li {
+  display: inline;
+}
+.inline-list > li + li::before {
+  content: "\2002·\2002";
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Page furniture
+   -------------------------------------------------------------------------- */
+
+/* Dates and metadata: small caps with old-style figures, never grey sans. */
+.meta {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.meta a {
+  text-decoration: none;
+}
+.meta a:hover {
+  color: var(--ink);
+}
+
+/* A section label — the quietest possible heading. */
+.label {
+  font-size: var(--size-12);
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Home */
+.intro h1 {
+  font-size: var(--size-36);
+  line-height: calc(var(--line) * 2);
+  font-weight: 600;
+}
+.intro .tagline {
+  margin-block-start: calc(var(--line) * 0.5);
+  font-size: var(--size-14);
+  font-style: italic;
+  color: var(--muted);
+}
+.intro .bio {
+  margin-block-start: var(--line);
+}
+.intro .links {
+  margin-block-start: var(--line);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+}
+.hero {
+  margin-block-start: calc(var(--line) * 3);
+}
+.section {
+  margin-block-start: calc(var(--line) * 3);
+}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-block-end: var(--line);
+}
+.section-head a {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-decoration: none;
+}
+.section-head a:hover {
+  color: var(--ink);
+}
+
+/* Post lists */
+.post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.post-list > li + li {
+  margin-block-start: calc(var(--line) * 1.5);
+}
+.post-list h2,
+.post-list h3 {
+  font-size: var(--size-14);
+  line-height: var(--line);
+}
+.post-list h2 a,
+.post-list h3 a {
+  text-decoration: none;
+}
+.post-list h2 a:hover,
+.post-list h3 a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--link-rule);
+}
+.post-list p {
+  margin: 0;
+}
+
+/* Archive: posts grouped under their year. */
+.archive-year + .archive-year {
+  margin-block-start: calc(var(--line) * 2);
+}
+.archive-year > h2 {
+  font-size: var(--size-12);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-block-end: var(--line);
+}
+
+/* Page and post headers */
+.page-header {
+  margin-block-end: calc(var(--line) * 2);
+}
+.page-header h1 {
+  font-size: var(--size-24);
+  line-height: calc(var(--line) * 1.5);
+}
+.page-header .meta,
+.page-header .dek {
+  display: block;
+  margin: calc(var(--line) * 0.5) 0 0;
+}
+.page-header .dek {
+  font-style: italic;
+  color: var(--muted);
+}
+.post-cover {
+  margin-block: 0 calc(var(--line) * 2);
+}
+
+.post-footer {
+  margin-block-start: calc(var(--line) * 3);
+}
+.post-footer a {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: var(--muted);
+}
+.post-footer a:hover {
+  color: var(--ink);
+}
+
+.topics {
+  margin-block-start: var(--line);
+}
+
+/* 404 */
+.not-found {
+  text-align: center;
+  padding-block: calc(var(--line) * 2);
+}
+.not-found h1 {
+  font-size: var(--size-24);
+  line-height: calc(var(--line) * 1.5);
+  margin-block-start: calc(var(--line) * 0.5);
+}
+.not-found p,
+.not-found nav {
+  margin: var(--line) 0 0;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .site-header nav,
+  .theme-toggle,
+  .site-footer {
+    display: none;
+  }
+  body {
+    background: none;
+    color: #000;
+  }
+}

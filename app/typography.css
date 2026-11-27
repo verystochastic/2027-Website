@@ -1,0 +1,397 @@
+/* ==========================================================================
+   Typography — after Robert Bringhurst, The Elements of Typographic Style.
+
+   One system, tuned together (Bringhurst ch. 2): the text size, the leading,
+   the measure and the type scale all derive from the tokens below. Change
+   the tokens, not individual elements.
+   ========================================================================== */
+
+:root {
+  /* --- Size. The root size *is* the text size, so 1rem = one text em and
+     every rem value below is a fraction or multiple of the text type.
+     17px on phones growing smoothly to 19px on wide screens. */
+  font-size: clamp(106.25%, 100% + 0.4vw, 118.75%);
+
+  /* --- Leading (2.2.1). 1.5 suits Source Serif's large x-height at this
+     measure. --line is the unit of vertical rhythm: every vertical space
+     in running text is a multiple of it (2.2.2). */
+  --leading: 1.5;
+  --line: calc(var(--leading) * 1rem);
+
+  /* --- Measure (2.1.2). 45–75 characters, 66 ideal. Measured from Source
+     Serif 4's own letter widths, weighted by English letter frequency:
+     average character ≈ 0.456em at text size, so 66 characters ≈ 30em. */
+  --measure: 30rem;
+
+  /* --- Scale (8.1). The classical scale — 6 7 8 9 10 11 12 14 16 18 21 24
+     36 48 — expressed relative to 12 = the text size. Few sizes, used
+     consistently, rather than an arbitrary ramp. */
+  --size-9: 0.75rem;     /*  9/12 */
+  --size-10: 0.8333rem;  /* 10/12  notes, captions */
+  --size-11: 0.9167rem;  /* 11/12  small furniture */
+  --size-12: 1rem;       /* 12/12  text */
+  --size-14: 1.1667rem;  /* 14/12  h3 */
+  --size-16: 1.3333rem;  /* 16/12  h2 */
+  --size-24: 2rem;       /* 24/12  h1 */
+  --size-36: 3rem;       /* 36/12  display */
+
+  /* --- Faces. One family for everything — text, headings and furniture —
+     distinguished by size, italic and small caps rather than by mixing
+     faces (6.1). Swap --font-ui to a sans if you want contrast in the UI. */
+  --font-text: var(--font-serif), "Iowan Old Style", Palatino, Georgia, serif;
+  --font-ui: var(--font-text);
+  --font-code: var(--font-mono), ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   Base text
+   -------------------------------------------------------------------------- */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-text);
+  font-size: var(--size-12);
+  line-height: var(--line);
+  font-weight: 400;
+  font-kerning: normal;
+  font-optical-sizing: auto;            /* opsz axis follows the size */
+  font-variant-ligatures: common-ligatures;
+  /* Old-style (text) figures sit with lowercase in running text (3.2.1). */
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  /* Never fake: no synthesised bold, italic or small caps (3.2.2). */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  /* Flush left, ragged right (2.1.3). Hyphenation keeps the rag even;
+     6-character minimum word, at least 3 before and 2 after the break. */
+  text-align: start;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  /* Only words of 7+ letters, at least 3 letters either side of the break,
+     so no more than an occasional hyphen (Bringhurst 2.4.2). */
+  hyphenate-limit-chars: 7 3 3;
+  /* Let opening quotes hang in the margin where supported (Safari). */
+  hanging-punctuation: first allow-end;
+}
+
+/* On a phone the measure drops to ~40 characters; hyphenation there produces
+   ladders of consecutive hyphens, so set ragged without it and let
+   text-wrap: pretty even out the rag. */
+@media (max-width: 36rem) {
+  body {
+    hyphens: manual;
+    -webkit-hyphens: manual;
+  }
+}
+
+p,
+li,
+dd,
+figcaption,
+blockquote {
+  text-wrap: pretty; /* avoid one-word last lines */
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-text);
+  font-weight: 600;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+  text-wrap: balance;
+  margin: 0;
+}
+
+/* Small caps for acronyms, letterspaced 5–10% (3.2.2, 2.1.6). Lowercase is
+   never letterspaced anywhere else on the site. */
+abbr.caps,
+.smallcaps {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+.smallcaps-mixed {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}
+
+/* Lining tabular figures where numbers need to line up (3.2.1). */
+.figures-tabular,
+table {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+em,
+i,
+cite {
+  font-style: italic;
+}
+strong,
+b {
+  font-weight: 650;
+}
+
+/* Superior figures from the font's own `sups` feature, so note references
+   don't disturb the leading. */
+sup {
+  font-size: inherit;
+  line-height: 0;
+  vertical-align: baseline;
+  font-feature-settings: "sups" 1;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-code);
+  font-variant-numeric: normal;
+  font-variant-ligatures: none;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+/* Source Code Pro's x-height is larger than Source Serif's; scale it down to
+   match so inline code doesn't jump out of the line. */
+code {
+  font-size: 0.86em;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--link-rule);
+  text-decoration-skip-ink: auto;
+  transition: text-decoration-color 0.15s;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   Prose — the body of a post or page rendered from Markdown.
+
+   Vertical rhythm: elements are separated only by margin-block-start, in
+   whole multiples of --line, so text stays on its baseline grid.
+   -------------------------------------------------------------------------- */
+
+.prose > * {
+  margin-block: 0;
+}
+.prose > * + * {
+  margin-block-start: var(--line);
+}
+
+/* Paragraphs: indented, not spaced (2.3.1). The first paragraph of a section
+   — after a heading or any block — is set flush. Indent = 1 em. */
+.prose > p + p {
+  margin-block-start: 0;
+  text-indent: 1em;
+}
+
+/* Open the text with a small-caps first line (4.2.2). */
+.prose.opening > p:first-child::first-line {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.03em;
+}
+
+/* Headings. Few levels, generous space above, little below, and each
+   heading's total footprint is a whole number of lines (4.2.1). */
+.prose h2 {
+  font-size: var(--size-16);
+  line-height: var(--line);           /* 1 line */
+  margin-block-start: calc(var(--line) * 1.5);
+}
+.prose h2 + * {
+  margin-block-start: calc(var(--line) * 0.5);
+}                                     /* 1.5 + 1 + 0.5 = 3 lines */
+
+.prose h3 {
+  font-size: var(--size-14);
+  font-weight: 400;
+  font-style: italic;
+  line-height: var(--line);
+  margin-block-start: var(--line);
+}
+.prose h3 + * {
+  margin-block-start: 0;
+}                                     /* 1 + 1 = 2 lines */
+
+.prose h4 {
+  font-size: var(--size-12);
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  margin-block-start: var(--line);
+}
+.prose h4 + * {
+  margin-block-start: 0;
+}
+
+.prose :where(h2, h3, h4) > a {
+  text-decoration: none;
+}
+
+/* Lists sit inside the text column, markers in a hanging indent. */
+.prose ul,
+.prose ol {
+  padding-inline-start: 1.5em;
+}
+.prose li > :where(ul, ol) {
+  margin-block: 0;
+}
+.prose li::marker {
+  color: var(--muted);
+}
+.prose ol > li::marker {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.prose li > p {
+  margin: 0;
+}
+.prose ul.contains-task-list {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+/* Block quotations: indented, same size and leading, no decoration (2.3.4). */
+.prose blockquote {
+  margin-inline: 1.5em 0;
+}
+.prose blockquote > * + * {
+  margin-block-start: 0;
+  text-indent: 1em;
+}
+.prose blockquote p {
+  margin: 0;
+}
+
+/* Code blocks: the one place a tint is allowed, to mark a change of voice. */
+.prose pre {
+  font-size: var(--size-10);
+  line-height: calc(var(--line) * 0.75);
+  padding: calc(var(--line) * 0.5) 1em;
+  background: var(--tint);
+  border-radius: 2px;
+  overflow-x: auto;
+  tab-size: 4;
+}
+.prose pre code {
+  font-size: inherit;
+}
+.prose :not(pre) > code {
+  padding: 0 0.15em;
+  background: var(--tint);
+  border-radius: 2px;
+}
+
+/* Tables: horizontal rules only, heavy at top and bottom, hairline under
+   the header (4.4). Lining tabular figures. */
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  display: block;
+  overflow-x: auto;
+  font-size: var(--size-11);
+  border-block: 1.5px solid var(--ink);
+}
+.prose th {
+  white-space: nowrap;
+}
+.prose th,
+.prose td {
+  text-align: start;
+  vertical-align: top;
+  padding: calc(var(--line) * 0.25) 1.5em calc(var(--line) * 0.25) 0;
+}
+.prose :where(th, td):last-child {
+  padding-inline-end: 0;
+}
+.prose thead th {
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  border-block-end: 0.5px solid var(--ink);
+}
+
+/* A section break: three spaced asterisks, one line tall (4.2.2). */
+.prose hr {
+  border: 0;
+  height: var(--line);
+  margin-block-start: var(--line);
+  text-align: center;
+  color: var(--muted);
+  overflow: visible;
+}
+.prose hr::before {
+  content: "*\2003*\2003*";
+}
+.prose hr + * {
+  margin-block-start: var(--line);
+}
+
+/* Footnotes, set in the 10-point size on a tighter leading (4.3). */
+.prose .footnotes {
+  margin-block-start: calc(var(--line) * 2);
+  padding-block-start: calc(var(--line) * 0.5);
+  border-block-start: 0.5px solid var(--rule);
+  font-size: var(--size-10);
+  line-height: calc(var(--line) * 0.85);
+}
+.prose .footnotes ol {
+  padding-inline-start: 1.5em;
+  margin: 0;
+}
+.prose .footnotes li + li {
+  margin-block-start: calc(var(--line) * 0.25);
+}
+.prose .footnotes li::marker {
+  font-variant-numeric: lining-nums;
+}
+/* The return arrow keeps its underline: it's a link inside text. */
+.prose [data-footnote-backref] {
+  font-family: var(--font-text);
+}
+
+/* Figures and photographs. */
+figure {
+  margin: 0;
+}
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--tint);
+}
+figcaption {
+  margin-block-start: calc(var(--line) * 0.5);
+  font-size: var(--size-10);
+  line-height: calc(var(--line) * 0.85);
+  font-style: italic;
+  color: var(--muted);
+  max-width: var(--measure);
+}
+
+.visually-hidden,
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
