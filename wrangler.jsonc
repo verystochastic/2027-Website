@@ -1,0 +1,16 @@
+// Cloudflare Workers static-assets config. This site is a static export: the
+// Worker has no code, it just serves the files in out/. Having this file stops
+// `wrangler deploy` from auto-detecting Next.js and trying to add a server
+// runtime (OpenNext), which this project deliberately doesn't use.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "2027-website",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    // Unknown paths get out/404.html with a 404 status.
+    "not_found_handling": "404-page",
+    // /about → /about/ (matches trailingSlash: true in next.config.ts).
+    "html_handling": "auto-trailing-slash"
+  }
+}

@@ -238,6 +238,17 @@ Dynamic routes use `generateStaticParams` with `dynamicParams = false`. `sitemap
    preview URLs.
 6. (Optional) Add a custom domain, then update `site.url` in `lib/site.ts`.
 
+### If the project was created as a Worker instead
+
+Cloudflare's **Create** flow may create a Worker (Workers Builds) rather than a Pages
+project. That works too, and static assets on Workers are free with unlimited requests.
+Use build command `npm run build` and deploy command `npx wrangler deploy`.
+`wrangler.jsonc` tells wrangler to upload `out/` as static assets, with `404.html` for
+unknown paths and trailing-slash redirects. Without that file, `wrangler deploy` detects
+Next.js and tries to add the OpenNext server adapter, which fails on a static export
+(`ENOENT … pages-manifest.json`). The `name` in `wrangler.jsonc` must match the Worker's
+name in the dashboard.
+
 Don't choose the plain **"Next.js"** preset. It targets the `@cloudflare/next-on-pages`
 server runtime, which this project doesn't use. Cloudflare serves `out/404.html` for
 unknown paths and applies `public/_headers` automatically.
