@@ -1,5 +1,5 @@
 ---
-title: "Coming Full Circle: Technology, Transformation, and the Human Experience"
+title: "Coming full circle: technology, transformation, and the human experience"
 date: 2026-12-22
 excerpt: A place to explore technology and transformation from a uniquely human perspective.
 tags: [Kata, Mental Wellness]
@@ -61,9 +61,9 @@ Through my work with Lean methodology, there is a simple concept that I find inc
 
 Three questions:
 
-1. **What is my target condition?**
-2. **Where am I now?**
-3. **How do I close the gap?**
+1. *What is my target condition?*
+2. *Where am I now?*
+3. *How do I close the gap?*
 
 The beauty of these questions is their simplicity.
 
