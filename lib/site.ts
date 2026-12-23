@@ -8,7 +8,7 @@ export const site = {
   // TODO(Scott): placeholder copy – rewrite in your own words.
   tagline: "Technology, nature, and the systems that connect them.",
   description: "Scott writes about software, statistics, and systems thinking.",
-  bio: "I build software and think in systems – feedback loops, stocks and flows, the way small parts add up to a whole. This is where I write about technology, with photographs of the older systems I find outside.",
+  bio: "Thoughts and short articles on values, decisions and realizing our potential through the scientific method.",
   // Used for absolute URLs in Open Graph tags, sitemap.xml and robots.txt.
   // Change this to your real domain (or the *.pages.dev URL) before deploying.
   url: "https://verystochastic.pages.dev",
