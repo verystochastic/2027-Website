@@ -120,9 +120,9 @@ with section numbers from *The Elements of Typographic Style*:
   16 · 24 · 36, relative to 12 = text: notes and captions at 10, h3 at 14, h2 at 16, post
   titles at 24, the home-page name at 36. Hierarchy also comes from italic, small caps
   and space, not only size.
-- **Paragraphs (2.3.1).** First lines are indented one em, with no space between
-  paragraphs. The first paragraph after a heading or block is set flush. A post opens
-  with a small-caps first line (4.2.2).
+- **Paragraphs (2.3.1).** Paragraphs are separated by one full line of space and are
+  not indented (one or the other, never both). Because the space is a whole line, the
+  text stays on its baseline grid. A post opens with a small-caps first line (4.2.2).
 - **Ragged right with careful hyphenation (2.1.3, 2.4).** Text is flush left. Hyphenation
   only breaks words of 7+ letters, with 3+ letters each side of the break. On phones, where
   the measure drops to about 40 characters, hyphenation is off and `text-wrap: pretty`
